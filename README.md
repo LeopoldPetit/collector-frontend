@@ -4,7 +4,7 @@ Application web du projet **Collector.shop**, construite avec **React + Vite**. 
 
 ## Rôle dans le projet
 
-- Affiche le **catalogue public** des articles publiés (sans authentification)
+- Affiche le **catalogue public paginé** des articles publiés (sans authentification)
 - Fournit l'**espace vendeur** : connexion via Keycloak, publication d'un article, suivi du statut après contrôle automatique
 
 ## Stack
@@ -19,7 +19,7 @@ Application web du projet **Collector.shop**, construite avec **React + Vite**. 
 
 | Page | Description | Auth |
 |---|---|---|
-| Catalogue public | Liste des articles avec statut `published` | Public |
+| Catalogue public | Articles publiés avec chargement progressif | Public |
 | Connexion vendeur | Redirection vers Keycloak (OIDC) | — |
 | Espace vendeur | Formulaire de publication d'un article, suivi du statut | Vendeur (JWT) |
 

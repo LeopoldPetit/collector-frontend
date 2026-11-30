@@ -1,5 +1,5 @@
 import { config } from './config';
-import { Article, ArticleInput } from './types';
+import { Article, ArticleInput, ArticlePage } from './types';
 
 export class ApiError extends Error {
   readonly status: number;
@@ -24,9 +24,13 @@ export async function parseResponse<T>(response: Response): Promise<T> {
   throw new ApiError(message ?? `Erreur ${response.status}`, response.status);
 }
 
-export async function fetchPublishedArticles(): Promise<Article[]> {
-  const response = await fetch(`${config.apiUrl}/articles?status=published`);
-  return parseResponse<Article[]>(response);
+export async function fetchPublishedArticles(
+  cursor?: string,
+): Promise<ArticlePage> {
+  const query = new URLSearchParams({ status: 'published' });
+  if (cursor) query.set('cursor', cursor);
+  const response = await fetch(`${config.apiUrl}/articles?${query}`);
+  return parseResponse<ArticlePage>(response);
 }
 
 export async function fetchArticle(id: string): Promise<Article> {

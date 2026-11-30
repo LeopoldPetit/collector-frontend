@@ -38,5 +38,5 @@ jobs:
       service-account: ${{ vars.GCP_CI_SERVICE_ACCOUNT }}
       push-image: ${{ github.event_name == 'push' }}
       build-args: |
-        VITE_API_URL=https://api.localhost:8443
-        VITE_KEYCLOAK_URL=https://keycloak.localhost:8443
+        VITE_API_URL=https://api.34.62.100.77.sslip.io
+        VITE_KEYCLOAK_URL=https://keycloak.34.62.100.77.sslip.io
