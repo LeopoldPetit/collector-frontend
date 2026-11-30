@@ -1,23 +1,32 @@
 import { useEffect, useState } from 'react';
 import { fetchPublishedArticles } from '../api';
 import { categoryLabel, formatEuro } from '../format';
-import { Article } from '../types';
+import { Article, ArticlePage } from '../types';
 
 interface CatalogPageProps {
-  loadArticles?: () => Promise<Article[]>;
+  loadArticles?: (cursor?: string) => Promise<ArticlePage>;
 }
 
-const loadPublished = () => fetchPublishedArticles();
+const loadPublished = (cursor?: string) => fetchPublishedArticles(cursor);
 
 export function CatalogPage({ loadArticles = loadPublished }: CatalogPageProps) {
   const [articles, setArticles] = useState<Article[] | null>(null);
+  const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [moreFailed, setMoreFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
+    setArticles(null);
+    setNextCursor(null);
+    setFailed(false);
     loadArticles()
-      .then((data) => {
-        if (active) setArticles(data);
+      .then((page) => {
+        if (active) {
+          setArticles(page.items);
+          setNextCursor(page.nextCursor);
+        }
       })
       .catch(() => {
         if (active) setFailed(true);
@@ -26,6 +35,24 @@ export function CatalogPage({ loadArticles = loadPublished }: CatalogPageProps) 
       active = false;
     };
   }, [loadArticles]);
+
+  async function loadMore() {
+    if (!nextCursor || loadingMore) return;
+
+    setLoadingMore(true);
+    setMoreFailed(false);
+    try {
+      const page = await loadArticles(nextCursor);
+      setArticles((current) =>
+        current ? [...current, ...page.items] : page.items,
+      );
+      setNextCursor(page.nextCursor);
+    } catch {
+      setMoreFailed(true);
+    } finally {
+      setLoadingMore(false);
+    }
+  }
 
   if (failed) {
     return <p role="alert">Impossible de charger le catalogue.</p>;
@@ -53,6 +80,14 @@ export function CatalogPage({ loadArticles = loadPublished }: CatalogPageProps) 
           </li>
         ))}
       </ul>
+      {moreFailed && (
+        <p role="alert">Impossible de charger la suite du catalogue.</p>
+      )}
+      {nextCursor && (
+        <button type="button" onClick={loadMore} disabled={loadingMore}>
+          {loadingMore ? 'Chargement…' : 'Charger la suite'}
+        </button>
+      )}
     </section>
   );
 }

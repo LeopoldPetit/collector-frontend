@@ -10,6 +10,11 @@ export interface Article {
   createdAt: string;
 }
 
+export interface ArticlePage {
+  items: Article[];
+  nextCursor: string | null;
+}
+
 export interface ArticleInput {
   title: string;
   description: string;

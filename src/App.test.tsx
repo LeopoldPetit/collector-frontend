@@ -10,7 +10,10 @@ vi.mock('./auth', () => ({
 }));
 
 vi.mock('./api', () => ({
-  fetchPublishedArticles: vi.fn(async () => []),
+  fetchPublishedArticles: vi.fn(async () => ({
+    items: [],
+    nextCursor: null,
+  })),
   createArticle: vi.fn(),
 }));
 
