@@ -45,6 +45,9 @@ npm run dev
 npm run test
 ```
 
+La CI exécute aussi `npm test -- --coverage` et transmet le rapport LCOV à
+SonarCloud. Elle nécessite le secret GitHub Actions `SONAR_TOKEN`.
+
 ## Documentation liée
 
 Voir le repo [`collector-docs`](https://github.com/LeopoldPetit/collector-docs) pour le plan général, l'architecture détaillée et le backlog complet du projet.
