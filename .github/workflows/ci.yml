@@ -35,6 +35,7 @@ jobs:
     with:
       image-name: collector-frontend
       node-version: "22"
+      sonar-project-key: ${{ vars.SONAR_PROJECT_KEY || 'LeopoldPetit_collector-frontend' }}
       gcp-project-id: ${{ vars.GCP_PROJECT_ID }}
       gcp-region: ${{ vars.GCP_REGION || 'europe-west1' }}
       artifact-repository: ${{ vars.GCP_ARTIFACT_REPOSITORY || 'collector' }}
