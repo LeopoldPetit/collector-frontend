@@ -39,6 +39,15 @@ npm install
 npm run dev
 ```
 
+Le frontend accepte `VITE_API_URL` et `VITE_KEYCLOAK_URL` à la construction.
+Pour utiliser la même image dans plusieurs environnements, remplacer le fichier
+public `/runtime-config.js` par un script définissant
+`window.__COLLECTOR_CONFIG__ = { apiUrl: "...", keycloakUrl: "..." };`.
+Ces URL publiques prennent alors priorité sur les valeurs de construction.
+Ne pas y placer de secrets : ce fichier est accessible aux navigateurs.
+Le chart `collector-service` prend en charge cette configuration via
+`runtimeConfig.apiUrl` et `runtimeConfig.keycloakUrl`.
+
 ## Tests
 
 ```bash

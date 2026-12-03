@@ -25,6 +25,7 @@ jobs:
       artifact-repository: ${{ vars.GCP_ARTIFACT_REPOSITORY || 'collector' }}
       workload-identity-provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
       service-account: ${{ vars.GCP_CI_SERVICE_ACCOUNT }}
+      deploy-service-account: ${{ vars.GCP_DEPLOY_PROD_SERVICE_ACCOUNT }}
 
   lint-test-scan-build:
     if: github.event_name != 'release'
@@ -41,9 +42,7 @@ jobs:
       artifact-repository: ${{ vars.GCP_ARTIFACT_REPOSITORY || 'collector' }}
       workload-identity-provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
       service-account: ${{ vars.GCP_CI_SERVICE_ACCOUNT }}
+      deploy-service-account: ${{ vars.GCP_DEPLOY_STAGING_SERVICE_ACCOUNT }}
       push-image: ${{ github.event_name == 'push' }}
-      build-args: |
-        VITE_API_URL=https://api.34.77.121.221.sslip.io
-        VITE_KEYCLOAK_URL=https://keycloak.34.77.121.221.sslip.io
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
