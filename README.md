@@ -48,6 +48,24 @@ npm run test
 La CI exécute aussi `npm test -- --coverage` et transmet le rapport LCOV à
 SonarCloud. Elle nécessite le secret GitHub Actions `SONAR_TOKEN`.
 
+## Contrôles avant commit
+
+Installer Python 3 et [pipx](https://pipx.pypa.io/stable/installation/), puis,
+à la racine de ce clone :
+
+```bash
+pipx install pre-commit  # une seule fois
+pre-commit install
+pre-commit run --all-files  # contrôle manuel facultatif
+```
+
+Le hook contrôle automatiquement les fichiers indexés et bloque le commit en
+cas d'échec. Si un contrôle corrige un fichier, vérifier la correction,
+l'indexer avec `git add` et relancer le commit. Installer le hook dans chaque
+clone. Il vérifie les espaces, fins de fichier et de ligne, la syntaxe YAML,
+la taille des fichiers, les marqueurs de conflit et les clés privées ; il ne
+remplace pas le lint, les tests ou la CI.
+
 ## Documentation liée
 
 Voir le repo [`collector-docs`](https://github.com/LeopoldPetit/collector-docs) pour le plan général, l'architecture détaillée et le backlog complet du projet.
